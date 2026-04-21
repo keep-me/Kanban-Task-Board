@@ -1,0 +1,377 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f4f5f7;
+    color: #172b4d;
+    line-height: 1.5;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* 头部样式 */
+.header {
+    background-color: #0079bf;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 1px rgba(9, 30, 66, 0.25);
+}
+
+.header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.board-selector {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.board-selector select {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.board-selector select option {
+    color: #172b4d;
+}
+
+.board-selector button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 3px;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.board-selector button:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 主内容区域 */
+.main-content {
+    flex: 1;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    align-items: flex-start;
+}
+
+/* 看板列表容器 */
+.boards-container {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+/* 列表样式 */
+.list {
+    background-color: #ebecf0;
+    border-radius: 3px;
+    min-width: 280px;
+    max-width: 280px;
+    max-height: calc(100vh - 140px);
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 2px rgba(9, 30, 66, 0.25);
+}
+
+.list-header {
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.list-header-actions {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.list-header-actions button {
+    background: none;
+    border: none;
+    color: #6b778c;
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 3px;
+    transition: background-color 0.2s;
+}
+
+.list-header-actions button:hover {
+    background-color: rgba(9, 30, 66, 0.1);
+}
+
+.list-cards {
+    padding: 0 0.5rem 0.5rem;
+    overflow-y: auto;
+    flex: 1;
+    min-height: 20px;
+}
+
+/* 卡片样式 */
+.card {
+    background-color: white;
+    border-radius: 3px;
+    padding: 0.75rem;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 1px 0 rgba(9, 30, 66, 0.25);
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+}
+
+.card:hover {
+    box-shadow: 0 2px 4px rgba(9, 30, 66, 0.25);
+}
+
+.card-title {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.card-desc {
+    font-size: 0.875rem;
+    color: #6b778c;
+    margin-bottom: 0.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.875rem;
+    color: #6b778c;
+}
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-tag {
+    background-color: #dfe1e6;
+    padding: 0.125rem 0.5rem;
+    border-radius: 3px;
+    font-size: 0.75rem;
+    color: #172b4d;
+}
+
+.card-date {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.card-date.overdue {
+    color: #d93025;
+}
+
+/* 添加列表按钮 */
+.add-list-btn {
+    background-color: rgba(0, 0, 0, 0.08);
+    border: none;
+    border-radius: 3px;
+    color: #172b4d;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    min-width: 280px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.add-list-btn:hover {
+    background-color: rgba(0, 0, 0, 0.12);
+}
+
+/* 添加卡片按钮 */
+.add-card-btn {
+    padding: 0.5rem;
+    border: none;
+    background: none;
+    color: #6b778c;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 0.2s;
+    border-radius: 3px;
+    margin: 0 0.5rem 0.5rem;
+}
+
+.add-card-btn:hover {
+    background-color: rgba(9, 30, 66, 0.1);
+    color: #172b4d;
+}
+
+/* 模态框样式 */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: white;
+    border-radius: 3px;
+    width: 90%;
+    max-width: 500px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 16px rgba(9, 30, 66, 0.25);
+}
+
+.modal-content h2 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.modal-content input,
+.modal-content textarea {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 2px solid #dfe1e6;
+    border-radius: 3px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.modal-content input:focus,
+.modal-content textarea:focus {
+    outline: none;
+    border-color: #0079bf;
+}
+
+.modal-content textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.modal-actions button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 3px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.modal-actions button:first-child {
+    background-color: #ebecf0;
+    color: #172b4d;
+}
+
+.modal-actions button:first-child:hover {
+    background-color: #dfe1e6;
+}
+
+.modal-actions button:last-child {
+    background-color: #0079bf;
+    color: white;
+}
+
+.modal-actions button:last-child:hover {
+    background-color: #026aa7;
+}
+
+/* 拖拽相关样式 */
+.dragging {
+    opacity: 0.5;
+    transform: rotate(3deg);
+}
+
+.drag-over {
+    background-color: rgba(0, 121, 191, 0.1);
+}
+
+.card.drag-over {
+    border-top: 2px solid #0079bf;
+}
+
+.list.drag-over {
+    border: 2px dashed #0079bf;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+    
+    .board-selector {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .main-content {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .boards-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .list {
+        max-width: none;
+        min-width: auto;
+    }
+    
+    .add-list-btn {
+        min-width: auto;
+    }
+}
