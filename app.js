@@ -75,29 +75,47 @@ const App = {
 
     updateBoardSelector(boards) {
         const select = document.getElementById('boardSelect');
-        select.innerHTML = '<option value="">选择看板</option>';
+        select.innerHTML = '';
 
-        boards.forEach(board => {
-            const option = document.createElement('option');
-            option.value = board.id;
-            option.textContent = board.name;
-            if (board.id === this.currentBoardId) {
-                option.selected = true;
-            }
-            select.appendChild(option);
-        });
+        if (boards.length === 0) {
+            const defaultOption = document.createElement('option');
+            defaultOption.value = '';
+            defaultOption.textContent = '选择看板';
+            select.appendChild(defaultOption);
+        } else {
+            boards.forEach(board => {
+                const option = document.createElement('option');
+                option.value = board.id;
+                option.textContent = board.name;
+                if (board.id === this.currentBoardId) {
+                    option.selected = true;
+                }
+                select.appendChild(option);
+            });
+        }
     },
 
     selectBoard(boardId) {
         if (!boardId) {
-            this.showEmptyState();
-            return;
+            const boards = Storage.getBoards();
+            if (boards.length > 0) {
+                boardId = this.currentBoardId || boards[0].id;
+            } else {
+                this.showEmptyState();
+                return;
+            }
         }
 
         const board = Storage.getBoardById(boardId);
         if (!board) {
-            this.showEmptyState();
-            return;
+            const boards = Storage.getBoards();
+            if (boards.length > 0) {
+                boardId = boards[0].id;
+                return this.selectBoard(boardId);
+            } else {
+                this.showEmptyState();
+                return;
+            }
         }
 
         this.currentBoardId = boardId;

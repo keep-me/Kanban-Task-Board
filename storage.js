@@ -202,6 +202,10 @@ const Storage = {
         data.boards[boardIndex].lists = data.boards[boardIndex].lists.filter(list => list.id !== listId);
         const deleted = data.boards[boardIndex].lists.length < initialLength;
         if (deleted) {
+            data.boards[boardIndex].lists.sort((a, b) => (a.order || 0) - (b.order || 0));
+            data.boards[boardIndex].lists.forEach((list, index) => {
+                list.order = index;
+            });
             data.boards[boardIndex].updatedAt = Date.now();
         }
         this.saveData(data);
@@ -308,6 +312,10 @@ const Storage = {
         data.boards[boardIndex].lists[listIndex].cards = data.boards[boardIndex].lists[listIndex].cards.filter(card => card.id !== cardId);
         const deleted = data.boards[boardIndex].lists[listIndex].cards.length < initialLength;
         if (deleted) {
+            data.boards[boardIndex].lists[listIndex].cards.sort((a, b) => (a.order || 0) - (b.order || 0));
+            data.boards[boardIndex].lists[listIndex].cards.forEach((card, index) => {
+                card.order = index;
+            });
             data.boards[boardIndex].updatedAt = Date.now();
         }
         this.saveData(data);
